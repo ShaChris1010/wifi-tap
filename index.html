@@ -27,6 +27,10 @@ h1{font-size:26px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
 .dot{width:12px;height:12px;border-radius:50%;background:currentColor;animation:hold 2s ease-in-out infinite}
 @keyframes hold{0%,100%{transform:scale(.55);opacity:.55}45%,75%{transform:scale(1.15);opacity:1}}
 @media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.plain .pill{display:none}
+.plain{padding-bottom:0}
+.big{margin-top:20px}
+.note a{display:inline-block;padding:10px 4px;color:var(--blue);font-weight:600}
 .then{margin-top:14px;font-size:18px;overflow-wrap:anywhere}
 button,.btn{display:block;width:100%;min-height:52px;padding:12px 18px;border:0;border-radius:26px;background:var(--blue);color:var(--on);font-family:inherit;font-size:18px;font-weight:600;line-height:1.5;text-align:center;text-decoration:none;cursor:pointer}
 .alt{background:none;color:var(--blue);border:1.5px solid var(--blue)}
@@ -53,11 +57,18 @@ form button{margin-top:22px}
     <div class="card">
       <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" aria-hidden="true"><path d="M5 18.5a27 27 0 0 1 38 0M12 26.5a17 17 0 0 1 24 0M18.8 34a7.6 7.6 0 0 1 10.4 0"/><circle cx="24" cy="40" r="1.6" fill="currentColor"/></svg>
       <h1>加入 Wi-Fi<br>「<span data-ssid></span>」</h1>
-      <div class="press">
+      <div id="bysafari" hidden>
+        <p class="then">這個瀏覽器不能直接加入 Wi-Fi，<br>請換到 Safari。</p>
+        <a class="btn big" id="tosafari">用 Safari 打開</a>
+      </div>
+      <div id="byqr">
+      <div class="press" id="press">
         <img class="qr" id="qr" alt="Wi-Fi QR Code，按住可加入網路">
         <p class="pill"><span class="dot"></span><span id="hint" role="status">按住圖片不放</span></p>
       </div>
-      <p class="then">跳出選單後，點圖片下方的<br><b>加入「<span data-ssid></span>」網路</b></p>
+      <p class="then" id="then">跳出選單後，點圖片下方的<br><b>加入「<span data-ssid></span>」網路</b></p>
+      <p class="note" id="nojoin">選單裡沒有「加入」？<a id="tosafari2">用 Safari 打開</a></p>
+      </div>
     </div>
     <details class="back" id="withpass">
       <summary>沒跳出來？改用密碼加入</summary>

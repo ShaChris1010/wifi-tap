@@ -32,7 +32,16 @@
     return '';
   }
 
-  root.WifiTap = { wifiPayload, pack, unpack, check };
+  // 只有 Safari 按住 Wi-Fi QR 會出現「加入網路」；其他瀏覽器與 App 內建網頁沒有這個選項
+  function browserKind(ua, touchPoints, brave) {
+    const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touchPoints > 1);
+    if (!ios) return 'other';
+    const safari = /Version\/[\d.]+.*Safari\//.test(ua) && !brave &&
+      !/Brave|CriOS|FxiOS|EdgiOS|OPT\/|OPiOS|OPR\/|DuckDuckGo|Ddg\/|GSA\/|YaBrowser|Line\/|FBA[NV]|Instagram/i.test(ua);
+    return safari ? 'safari' : 'ios-other';
+  }
+
+  root.WifiTap = { wifiPayload, pack, unpack, check, browserKind };
   if (typeof document === 'undefined') return;
 
   const $ = id => document.getElementById(id);
@@ -76,6 +85,15 @@
     document.title = `Wi-Fi：${net.ssid}`;
     document.querySelectorAll('[data-ssid]').forEach(e => { e.textContent = net.ssid; });
     $('qr').src = qrImage(wifiPayload(net));
+    const kind = browserKind(navigator.userAgent, navigator.maxTouchPoints, !!navigator.brave);
+    const safariUrl = 'x-safari-' + location.href;
+    $('byqr').hidden = kind === 'ios-other';
+    $('press').classList.toggle('plain', kind === 'other');
+    $('then').hidden = kind !== 'safari';
+    $('bysafari').hidden = kind !== 'ios-other';
+    $('tosafari').href = $('tosafari2').href = safariUrl;
+    $('nojoin').hidden = kind !== 'safari';
+    $('withpass').open = kind === 'other';
     $('withpass').hidden = !net.pass;
     $('pass').textContent = net.pass;
     $('copy').onclick = () => copy(net.pass, $('copy'), '已複製，去設定貼上');
