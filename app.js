@@ -79,6 +79,11 @@
     $('withpass').hidden = !net.pass;
     $('pass').textContent = net.pass;
     $('copy').onclick = () => copy(net.pass, $('copy'), '已複製，去設定貼上');
+    $('qr').onclick = () => {
+      $('hint').textContent = '再按久一點，不要放開';
+      clearTimeout($('hint').timer);
+      $('hint').timer = setTimeout(() => { $('hint').textContent = '按住圖片不放'; }, 3000);
+    };
     $('guest').hidden = false;
     $('setup').hidden = true;
   }

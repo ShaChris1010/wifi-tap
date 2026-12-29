@@ -7,34 +7,42 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="format-detection" content="telephone=no">
-<meta name="theme-color" content="#F3EEE4">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:,">
 <title>Wi-Fi 貼片</title>
 <style>
-:root{--paper:#F3EEE4;--ink:#1A1713;--soft:#5F574C;--red:#A3341C;--line:#CFC5B4}
+:root{color-scheme:light dark;--bg:#F2F2F7;--card:#fff;--ink:#000;--soft:#5E5E63;--blue:#0068D9;--on:#fff;--line:#D8D8DC;--field:#fff;--red:#C4001A}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1C1C1E;--ink:#fff;--soft:#AEAEB2;--blue:#4AA3FF;--on:#00172E;--line:#3A3A3C;--field:#1C1C1E;--red:#FF7A70}}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-body{background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%}
-main{max-width:430px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 22px max(32px,env(safe-area-inset-bottom))}
-h1{font:700 34px/1.2 Georgia,"Songti TC","Noto Serif TC",serif;overflow-wrap:anywhere}
-.lead{color:var(--soft);margin-bottom:4px}
-.qr{display:block;width:min(100%,290px);height:auto;margin:22px auto 12px;background:#fff;border-radius:14px;-webkit-touch-callout:default}
-.how{font-size:20px;line-height:1.5;text-align:center;font-weight:600;overflow-wrap:anywhere}
-button,.btn{display:block;width:100%;min-height:54px;padding:13px 18px;border:0;border-radius:12px;background:var(--red);color:#fff;font-family:inherit;font-size:18px;font-weight:600;line-height:1.5;text-align:center;text-decoration:none;cursor:pointer}
-.alt{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:430px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+h1{font-size:26px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
+.card{background:var(--card);border-radius:32px;padding:26px 20px 24px;text-align:center}
+.icon{display:block;width:52px;height:52px;margin:0 auto 10px;color:var(--blue)}
+.press{position:relative;width:min(100%,280px);margin:18px auto 0;padding-bottom:22px}
+.qr{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:22px;-webkit-touch-callout:default}
+.pill{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 20px;border-radius:22px;background:var(--blue);color:var(--on);font-size:18px;font-weight:600;white-space:nowrap;pointer-events:none;-webkit-user-select:none;user-select:none}
+.dot{width:12px;height:12px;border-radius:50%;background:currentColor;animation:hold 2s ease-in-out infinite}
+@keyframes hold{0%,100%{transform:scale(.55);opacity:.55}45%,75%{transform:scale(1.15);opacity:1}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.then{margin-top:14px;font-size:18px;overflow-wrap:anywhere}
+button,.btn{display:block;width:100%;min-height:52px;padding:12px 18px;border:0;border-radius:26px;background:var(--blue);color:var(--on);font-family:inherit;font-size:18px;font-weight:600;line-height:1.5;text-align:center;text-decoration:none;cursor:pointer}
+.alt{background:none;color:var(--blue);border:1.5px solid var(--blue)}
 .btn.alt{margin-top:10px}
-.sub{font-weight:600;margin-bottom:12px}
 button:focus-visible,.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-section>div{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
-ol{padding-left:1.4em;margin-top:14px}
+.back{margin-top:14px;padding:2px 20px;background:var(--card);border-radius:22px}
+.back[open]{padding-bottom:20px}
+ol{padding-left:1.4em;margin:14px 0}
 li+li{margin-top:4px}
-details{margin-top:16px;color:var(--soft)}
-summary{cursor:pointer;min-height:44px;line-height:44px}
-code{display:block;font:17px/1.5 ui-monospace,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+summary{cursor:pointer;min-height:48px;line-height:48px;color:var(--soft)}
+code{display:block;font:17px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
 label{display:block;font-weight:600;margin-top:18px}
-input{width:100%;min-height:50px;margin-top:6px;padding:10px 14px;border:1.5px solid var(--soft);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;font-size:17px;line-height:1.4}
+input{width:100%;min-height:50px;margin-top:6px;padding:10px 14px;border:1.5px solid var(--soft);border-radius:14px;background:var(--field);color:var(--ink);font-family:inherit;font-size:17px;line-height:1.4}
 form button{margin-top:22px}
 #err,#bad{color:var(--red);font-weight:600;margin-top:12px}
+#result{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
 #url{font-size:14px;margin-bottom:16px}
 .note{color:var(--soft);font-size:15px;margin-top:14px}
 </style>
@@ -42,20 +50,26 @@ form button{margin-top:22px}
 <body>
 <main>
   <section id="guest" hidden>
-    <p class="lead">連上 Wi-Fi</p>
-    <h1 data-ssid></h1>
-    <img class="qr" id="qr" alt="Wi-Fi QR Code">
-    <p class="how">按住上面的圖不放，<br>再點「加入『<span data-ssid></span>』網路」</p>
-    <div id="withpass">
-      <p class="sub">沒跳出來？改用密碼加入：</p>
+    <div class="card">
+      <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" aria-hidden="true"><path d="M5 18.5a27 27 0 0 1 38 0M12 26.5a17 17 0 0 1 24 0M18.8 34a7.6 7.6 0 0 1 10.4 0"/><circle cx="24" cy="40" r="1.6" fill="currentColor"/></svg>
+      <h1>加入 Wi-Fi<br>「<span data-ssid></span>」</h1>
+      <div class="press">
+        <img class="qr" id="qr" alt="Wi-Fi QR Code，按住可加入網路">
+        <p class="pill"><span class="dot"></span><span id="hint" role="status">按住圖片不放</span></p>
+      </div>
+      <p class="then">跳出選單後，點圖片下方的<br><b>加入「<span data-ssid></span>」網路</b></p>
+    </div>
+    <details class="back" id="withpass">
+      <summary>沒跳出來？改用密碼加入</summary>
       <button id="copy" class="alt" type="button">複製密碼</button>
       <ol>
         <li>打開「設定」裡的「Wi-Fi」</li>
         <li>點「<span data-ssid></span>」</li>
         <li>貼上密碼，按「加入」</li>
       </ol>
-      <details><summary>顯示密碼</summary><code id="pass"></code></details>
-    </div>
+      <p class="note">密碼</p>
+      <code id="pass"></code>
+    </details>
   </section>
 
   <section id="setup" hidden>
