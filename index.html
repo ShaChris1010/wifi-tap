@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#F3EEE4">
+<link rel="icon" href="data:,">
+<title>Wi-Fi 貼片</title>
+<style>
+:root{--paper:#F3EEE4;--ink:#1A1713;--soft:#5F574C;--red:#A3341C;--line:#CFC5B4}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:430px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 22px max(32px,env(safe-area-inset-bottom))}
+h1{font:700 34px/1.2 Georgia,"Songti TC","Noto Serif TC",serif;overflow-wrap:anywhere}
+.lead{color:var(--soft);margin-bottom:4px}
+.qr{display:block;width:min(100%,290px);height:auto;margin:22px auto 12px;background:#fff;border-radius:14px;-webkit-touch-callout:default}
+.how{font-size:20px;line-height:1.5;text-align:center;font-weight:600;overflow-wrap:anywhere}
+button,.btn{display:block;width:100%;min-height:54px;padding:13px 18px;border:0;border-radius:12px;background:var(--red);color:#fff;font-family:inherit;font-size:18px;font-weight:600;line-height:1.5;text-align:center;text-decoration:none;cursor:pointer}
+.alt{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.alt{margin-top:10px}
+.sub{font-weight:600;margin-bottom:12px}
+button:focus-visible,.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+section>div{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+ol{padding-left:1.4em;margin-top:14px}
+li+li{margin-top:4px}
+details{margin-top:16px;color:var(--soft)}
+summary{cursor:pointer;min-height:44px;line-height:44px}
+code{display:block;font:17px/1.5 ui-monospace,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+label{display:block;font-weight:600;margin-top:18px}
+input{width:100%;min-height:50px;margin-top:6px;padding:10px 14px;border:1.5px solid var(--soft);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;font-size:17px;line-height:1.4}
+form button{margin-top:22px}
+#err,#bad{color:var(--red);font-weight:600;margin-top:12px}
+#url{font-size:14px;margin-bottom:16px}
+.note{color:var(--soft);font-size:15px;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <section id="guest" hidden>
+    <p class="lead">連上 Wi-Fi</p>
+    <h1 data-ssid></h1>
+    <img class="qr" id="qr" alt="Wi-Fi QR Code">
+    <p class="how">按住上面的圖不放，<br>再點「加入『<span data-ssid></span>』網路」</p>
+    <div id="withpass">
+      <p class="sub">沒跳出來？改用密碼加入：</p>
+      <button id="copy" class="alt" type="button">複製密碼</button>
+      <ol>
+        <li>打開「設定」裡的「Wi-Fi」</li>
+        <li>點「<span data-ssid></span>」</li>
+        <li>貼上密碼，按「加入」</li>
+      </ol>
+      <details><summary>顯示密碼</summary><code id="pass"></code></details>
+    </div>
+  </section>
+
+  <section id="setup" hidden>
+    <h1>製作 Wi-Fi 貼片</h1>
+    <p id="bad" hidden>這張貼片的內容讀不出來，請重新製作。</p>
+    <form id="form" novalidate autocomplete="off">
+      <label for="ssid">Wi-Fi 名稱</label>
+      <input id="ssid" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <label for="pw">Wi-Fi 密碼</label>
+      <input id="pw" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <p id="err" role="alert"></p>
+      <button type="submit">產生貼片網址</button>
+    </form>
+    <p class="note">名稱和密碼只在這支手機上處理，不會傳到任何地方。</p>
+    <div id="result" hidden>
+      <code id="url"></code>
+      <button id="copyurl" type="button">複製網址</button>
+      <a class="btn alt" id="open">看訪客會看到的畫面</a>
+      <p class="note">在 NFC Tools 選「寫入」、「新增記錄」、「URL」，貼上這個網址。網址裡含有密碼，不要貼到公開的地方。</p>
+    </div>
+  </section>
+</main>
+<noscript>請開啟 JavaScript。</noscript>
+<script src="qr.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
